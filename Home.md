@@ -6,7 +6,7 @@ These guidelines are intended to prevent bugs and increase the readability of th
 A variable is accessible to some part of the code (the scope) that depends on where it is declared. Minimizing a variable's scope means reducing the number of lines of code that can alter its value, which makes it easier for the programmer (and the compiler) to correctly reason about what the variable contains as the program runs. This is especially important when working on a multithreaded code. Globally-scoped variables (declared inside a header file) are accessible from anywhere in the program, and should be avoided where possible. Variables declared in a source file (outside of any functions) will have file scope, while variables declared inside a C++ block between { and } will exist only within their enclosing block.
 
 ```cpp
-for (int i = 0; i < imax; i++)
+for (int i = 0; i < 3; i++)
 {
   printout("i = %d", i);
 }
@@ -20,7 +20,7 @@ is better than
 ```cpp
 int i;
 
-for (i = 0; i < imax; i++)
+for (i = 0; i < 3; i++)
 {
   printout("i = %d", i);
 }

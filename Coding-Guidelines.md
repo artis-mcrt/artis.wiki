@@ -25,4 +25,4 @@ int lowerion = 3;
 printout("lowerion = %d", upperion);  // logical error but valid syntax
 ```
 
-Not only do we eliminate an extra line of code, but the logical error on the last line (using upperion instead of lowerion) is now a syntax error that the compiler will detect and abort compilation. With few variables available to the code, the chance of accidentally using an incorrect one that affects a running simulation is reduced.
+Not only do we eliminate an extra line of code, but the logical error on the last line (using upperion instead of lowerion) is now a syntax error that the compiler will detect and then abort the compilation. With fewer variables available to any line of code, the chance of accidentally using an incorrect one that affects a running simulation is reduced.

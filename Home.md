@@ -29,4 +29,4 @@ int k = 3;
 printout("k = %d", ion);  // logical error but valid syntax
 ```
 
-The is because any attempt use of the i variable outside of the loop will be detected by the compiler as an error. This can prevent errors where the wrong variable has been accidentally been used in place of another one.
+The former case is safer because any attempt use of the i variable outside of the loop will be detected by the compiler as an error. This can prevent errors where the wrong variable is accidentally used in place of another one.

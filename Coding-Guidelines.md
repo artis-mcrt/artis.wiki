@@ -25,4 +25,4 @@ int lowerion = 3;
 printout("lowerion = %d", upperion);  // logical error but valid syntax
 ```
 
-The latter code is safer because any attempt use of the i variable outside of the loop will be detected by the compiler as an error. This can prevent errors where the wrong variable is accidentally used in place of another one.
+Not only do we eliminate an extra line of code, but the logical error on the last line (using upperion instead of lowerion) is now a syntax error that the compiler will detect and abort compilation. With few variables available to the code, the chance of accidentally using an incorrect one that affects a running simulation is reduced.

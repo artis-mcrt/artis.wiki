@@ -26,3 +26,7 @@ printout("lowerion = %d", upperion);  // logical error but valid syntax
 ```
 
 Not only do we eliminate an extra line of code, but the logical error on the last line (using upperion instead of lowerion) is now a syntax error that the compiler will detect and then abort the compilation. With fewer variables available to any line of code, the chance of accidentally using an incorrect one that affects a running simulation is reduced.
+
+# Use assertions
+Assertions will crash the code at runtime if a certain conditions is not true, which is far better than the simulation continuing to run while silently producing nonsense output. Typically useful conditions are things like an ion/element/cell index being beween zero and the maximum valid index, and physical quantities having a finite value and not being negative. In ARTIS, we define two types of assertions, assert_always() and assert_testmodeonly(). assert_always() should be used for non-performance critical code, such as startup routines, and once-per timestep operations. assert_testmodeonly() can be used anywhere in the code (such as packet propagation) without slowing down real simulations, as they are only checked when the testmode is enabled (such as GitHub actions automated tests).
+

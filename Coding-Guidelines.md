@@ -34,7 +34,7 @@ This kind of error checking is why using getter and setter functions to access l
 
 
 # Getter and setter functions
-Combining the strategies of minimizing variable
+Combining the strategies of minimizing variable scope with assertions for error checking, we can mediate global access to file-scope (static) variables using getter and setter functions, as in the example below.
 
 ```cpp
 static double ni56_massfraction = -1;  // only this source file can directly access the variable
@@ -55,4 +55,4 @@ double get_ni56_massfraction(void)
   return ni56_massfraction;
 }
 ```
-This code will prevent two kinds of errors: setting the mass fraction to an incorrect value (not between 0 and 1.), and accessing the variable before it has been initialised with a valid value (the initial value of -1 will be detected as an error).
+Unlike the alternative of defining a global variable, this code will prevent two kinds of errors: setting the mass fraction to an incorrect value (not between 0 and 1.), and accessing the variable before it has been initialised with a valid value (the initial value of -1 will be detected as an error).

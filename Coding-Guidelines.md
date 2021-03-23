@@ -30,3 +30,29 @@ Not only do we eliminate an extra line of code, but the logical error on the las
 # Use assertions
 Assertions will crash the code at runtime if a certain conditions is not true, which is far better than the simulation continuing to run while silently producing nonsense output. Typically useful conditions are things like an ion/element/cell index being beween zero and the maximum valid index, and physical quantities having a finite value and not being negative. In ARTIS, we define two types of assertions, assert_always() and assert_testmodeonly(). assert_always() should be used for non-performance critical code, such as startup routines, and once-per timestep operations. assert_testmodeonly() can be used anywhere in the code (such as packet propagation) without slowing down real simulations, as they are only checked when the testmode is enabled (such as GitHub actions automated tests).
 
+This kind of error checking is why using getter and setter functions to access local variables (although they clutter the function list) can be better than using a global variable.
+
+
+# Getter and setter functions
+Combining the strategies of minimizing variable
+
+```cpp
+static double ni56_massfraction = -1;  // only this source file can directly access the variable
+
+// the following two functions would declared in the header file, so any part of the code can use them
+
+void set_ni56_massfraction(const double newmassfrac)
+{
+  assert_always(newmassfrac >= 0);
+  assert_always(newmassfrac <= 1.);
+  ni56_massfraction = newmassfrac;
+}
+
+double get_ni56_massfraction(void)
+{
+  assert_always(newmassfrac >= 0);
+  assert_always(newmassfrac <= 1.);
+  return ni56_massfraction;
+}
+```
+This code will prevent two kinds of errors: setting the mass fraction to an incorrect value (not between 0 and 1.), and accessing the variable before it has been initialised with a valid value (the initial value of -1 will be detected as an error).
